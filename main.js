@@ -13,14 +13,23 @@ navLinks?.querySelectorAll('a').forEach(link =>
   link.addEventListener('click', () => navLinks.classList.remove('open'))
 );
 
+// ─── Smooth Scrolling (Lenis) ─────────────────
+const lenis = new Lenis({
+  autoRaf: true,
+});
+
 // ─── Smooth Anchor Scroll ─────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
     const target = document.querySelector(anchor.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - (nav.offsetHeight + 20);
-    window.scrollTo({ top, behavior: 'smooth' });
+    if (typeof lenis !== 'undefined') {
+      lenis.scrollTo(target, { offset: -(nav.offsetHeight + 20) });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - (nav.offsetHeight + 20);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   });
 });
 
@@ -107,15 +116,27 @@ const updateParallax = () => {
 window.addEventListener('scroll', updateParallax, { passive: true });
 
 
-// ─── Gallery Hover ────────────────────────────
-document.querySelectorAll('.gallery-item').forEach(item => {
-  const img = item.querySelector('img');
-  item.addEventListener('mousemove', (e) => {
-    const rect = item.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5, y = (e.clientY - rect.top) / rect.height - 0.5;
-    if (img) img.style.transform = `scale(1.07) translate(${x * 8}px, ${y * 8}px)`;
-  });
-  item.addEventListener('mouseleave', () => img && (img.style.transform = ''));
+// ─── Swiper Gallery Init ──────────────────────────
+const gallerySlider = new Swiper('.gallery-slider', {
+  effect: 'coverflow',
+  grabCursor: true,
+  centeredSlides: true,
+  slidesPerView: 'auto',
+  loop: true,
+  coverflowEffect: {
+    rotate: 5,
+    stretch: 0,
+    depth: 100,
+    modifier: 2,
+    slideShadows: false,
+  },
+  keyboard: {
+    enabled: true,
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  }
 });
 
 // ─── Marquee Pause ────────────────────────────
