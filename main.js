@@ -158,3 +158,59 @@ contactForm?.addEventListener('submit', (e) => {
   }, 4000);
 });
 
+// ─── Locations Tab Switcher ───────────────────
+(function initLocationsSwitcher() {
+  const switcher = document.querySelector('.location-switcher');
+  if (!switcher) return;
+
+  const tabs = switcher.querySelectorAll('.location-tab');
+  const slider = switcher.querySelector('.location-tab-slider');
+  const contents = document.querySelectorAll('.location-content');
+
+  const updateSlider = (activeTab) => {
+    slider.style.width = `${activeTab.offsetWidth}px`;
+    slider.style.left = `${activeTab.offsetLeft}px`;
+  };
+
+  // Set initial position
+  const activeTab = switcher.querySelector('.location-tab.active');
+  if (activeTab) {
+    // Wait for fonts/layout to load to get correct dimensions
+    setTimeout(() => updateSlider(activeTab), 100);
+    window.addEventListener('resize', () => updateSlider(switcher.querySelector('.location-tab.active')));
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.classList.contains('active')) return;
+
+      const targetId = tab.dataset.target;
+      const targetContent = document.getElementById(`location-${targetId}`);
+
+      // 1. Update Tabs
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      updateSlider(tab);
+
+      // 2. Transition Contents (smooth crossfade)
+      contents.forEach(content => {
+        if (content.classList.contains('active')) {
+          content.style.opacity = '0';
+          content.style.transform = 'translateY(10px)';
+          
+          setTimeout(() => {
+            content.classList.remove('active');
+            
+            targetContent.classList.add('active');
+            // Force reflow
+            targetContent.offsetHeight;
+            
+            targetContent.style.opacity = '1';
+            targetContent.style.transform = 'translateY(0)';
+          }, 300); // match transition duration in CSS
+        }
+      });
+    });
+  });
+})();
+

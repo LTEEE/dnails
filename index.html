@@ -418,40 +418,96 @@
         <h2 class="section__title">Znajdź nas w Łodzi</h2>
         <p class="section__sub">Dwa salony, 7 dni w tygodniu, godziny 10:00–20:00.</p>
       </div>
-      <div class="locations-grid">
-        <div class="location-card fade-in">
-          <div class="location-card__num">01</div>
-          <h3 class="location-card__name">Dream Nails Drewnowska</h3>
-          <address class="location-card__address">ul. Drewnowska 53, lok. U2<br />Łódź</address>
-          <div class="location-card__details">
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>8 stanowisk manicure + 2
-                pedicure</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>Strefa stylizacji
-                brwi</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>Pon–Nd:
-                10:00–20:00</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">📞</span><a href="tel:+48578256047">+48
-                578 256 047</a></div>
+      <!-- Tab Switcher -->
+      <div class="location-switcher fade-in">
+        <button class="location-tab active" data-target="drewnowska">
+          <span>Dream Nails Drewnowska</span>
+        </button>
+        <button class="location-tab" data-target="kilinskiego">
+          <span>Dream Nails Kilińskiego 39</span>
+        </button>
+        <div class="location-tab-slider"></div>
+      </div>
+
+      <!-- Tab Contents Wrapper -->
+      <div class="location-contents fade-in">
+        
+        <!-- Tab 1: Drewnowska -->
+        <div class="location-content active" id="location-drewnowska">
+          <div class="location-split">
+            <div class="location-split__img">
+              <img src="https://dreamnails.internetstars.pl/wp-content/uploads/2025/05/311A3889-Poprawione-NR-scaled.jpg" alt="Salon Dream Nails Drewnowska" loading="lazy" />
+            </div>
+            <div class="location-split__info">
+              <div class="location-card__num">01</div>
+              <h3 class="location-split__name">Dream Nails Drewnowska</h3>
+              <address class="location-split__address">
+                ul. Drewnowska 53, lok. U2<br />
+                91-008 Łódź
+              </address>
+              <div class="location-split__details">
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>8 stanowisk manicure + 2 pedicure</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>Strefa stylizacji brwi</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>Pon–Nd: 10:00–20:00</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">📞</span>
+                  <a href="tel:+48578256047">+48 578 256 047</a>
+                </div>
+              </div>
+              <div class="location-split__actions">
+                <a href="https://maps.app.goo.gl/KDRqp85yvi81SaFE9" class="btn btn--outline" target="_blank" rel="noopener">Otwórz w Mapach</a>
+                <a href="https://booksy.com/pl-pl/s/23280_lodz?locationHash=here%253Acm%253Anamedplace%253A20625725&query=Dream%20nails" class="btn btn--rose" target="_blank" rel="noopener">Zarezerwuj w Booksy</a>
+              </div>
+            </div>
           </div>
-          <a href="https://maps.app.goo.gl/KDRqp85yvi81SaFE9" class="btn btn--outline" target="_blank"
-            rel="noopener">Otwórz w Mapach</a>
         </div>
-        <div class="location-card fade-in">
-          <div class="location-card__num">02</div>
-          <h3 class="location-card__name">Dream Nails Kilińskiego 39</h3>
-          <address class="location-card__address">ul. Kilińskiego 39, lok. U2<br />Łódź</address>
-          <div class="location-card__details">
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>6 stanowisk manicure + 2
-                pedicure</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>Strefa stylizacji
-                brwi</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">✦</span><span>Pon–Nd:
-                10:00–20:00</span></div>
-            <div class="location-card__detail"><span class="location-card__icon">📞</span><a href="tel:+48731774362">+48
-                731 774 362</a></div>
+
+        <!-- Tab 2: Kilińskiego 39 -->
+        <div class="location-content" id="location-kilinskiego">
+          <div class="location-split">
+            <div class="location-split__img">
+              <img src="https://dreamnails.internetstars.pl/wp-content/uploads/2025/05/311A2654.jpg" alt="Salon Dream Nails Kilińskiego 39" loading="lazy" />
+            </div>
+            <div class="location-split__info">
+              <div class="location-card__num">02</div>
+              <h3 class="location-split__name">Dream Nails Kilińskiego 39</h3>
+              <address class="location-split__address">
+                ul. Kilińskiego 39, lok. U2<br />
+                90-212 Łódź
+              </address>
+              <div class="location-split__details">
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>6 stanowisk manicure + 2 pedicure</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>Strefa stylizacji brwi</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">✦</span>
+                  <span>Pon–Nd: 10:00–20:00</span>
+                </div>
+                <div class="location-split__detail">
+                  <span class="location-split__icon">📞</span>
+                  <a href="tel:+48731774362">+48 731 774 362</a>
+                </div>
+              </div>
+              <div class="location-split__actions">
+                <a href="https://maps.app.goo.gl/3nzbKFHvSttSLksW6" class="btn btn--outline" target="_blank" rel="noopener">Otwórz w Mapach</a>
+                <a href="https://booksy.com/pl-pl/s/23280_lodz?locationHash=here%253Acm%253Anamedplace%253A20625725&query=Dream%20nails" class="btn btn--rose" target="_blank" rel="noopener">Zarezerwuj w Booksy</a>
+              </div>
+            </div>
           </div>
-          <a href="https://maps.app.goo.gl/3nzbKFHvSttSLksW6" class="btn btn--outline" target="_blank"
-            rel="noopener">Otwórz w Mapach</a>
         </div>
 
       </div>
