@@ -1024,245 +1024,295 @@ em {
 }
 
 /* ─── About ─────────────────────────────────── */
-.about-grid {
+/* ─── About Bento Grid ──────────────────────── */
+.about-bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
 }
 
-@media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-}
-
-.about__imgs {
+.about-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid rgba(201, 137, 107, 0.12);
+  box-shadow: 0 12px 40px rgba(42, 30, 28, 0.04);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
   position: relative;
-  padding-bottom: 60px;
-}
-
-.about__img-main {
-  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 3px;
-  max-width: 75%;
 }
 
-.about__img-main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(42, 30, 28, 0.08);
+  border-color: rgba(201, 137, 107, 0.25);
 }
 
-.about__img-accent {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 46%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 3px;
-  border: 5px solid #FAF5F0;
-  box-shadow: 0 12px 40px rgba(42, 30, 28, 0.12);
+/* Card 1: Story & Community */
+.about-card--story {
+  grid-column: span 8;
+  padding: 48px;
+  justify-content: center;
 }
 
-.about__img-accent img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.about__img-third {
-  position: absolute;
-  top: 20%;
-  right: 0;
-  width: 38%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 3px;
-  border: 4px solid #FAF5F0;
-  box-shadow: 0 8px 28px rgba(42, 30, 28, 0.1);
-  transform: translateY(-20%);
-  top: auto;
-  bottom: 30%;
-  right: -8%;
-}
-
-.about__img-third img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Rearrange: main large, third & accent side by side */
-.about__imgs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 12px;
-  padding-bottom: 0;
-}
-
-.about__img-main {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  max-width: 100%;
-  aspect-ratio: 2 / 3;
-  position: static;
-}
-
-.about__img-accent {
-  grid-column: 2;
-  grid-row: 2;
-  position: static;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border: 0;
-  border-left: 6px solid #FAF5F0;
-  box-shadow: none;
-}
-
-.about__img-third {
-  grid-column: 2;
-  grid-row: 1;
-  position: static;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border: 0;
-  border-left: 6px solid #FAF5F0;
-  box-shadow: none;
-  transform: none;
-}
-
-@media (max-width: 600px) {
-  .about__imgs {
-    grid-template-columns: 1fr;
-  }
-
-  .about__img-main {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .about__img-accent,
-  .about__img-third {
-    display: none;
-    /* Hide accent images on very small phones to save space */
-  }
-}
-
-.about__badge {
-  position: absolute;
-  bottom: 16px;
-  left: -16px;
-  background: #C9896B;
-  color: #fff;
-  padding: 16px 20px;
-  border-radius: 3px;
-  text-align: center;
-  box-shadow: 0 8px 24px rgba(201, 137, 107, 0.35);
-  z-index: 2;
-}
-
-.about__badge-num {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  line-height: 1;
-  font-weight: 500;
-}
-
-.about__badge-text {
-  display: block;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.9;
-  margin-top: 4px;
-}
-
-/* Override: about imgs wrapper needs relative for badge */
-.about__imgs {
-  position: relative;
-}
-
-.about__text .section__title {
-  text-align: left;
-  margin-bottom: 24px;
-}
-
-.about__text .section__eyebrow {
+.about-card--story .section__eyebrow {
   text-align: left;
   margin-bottom: 12px;
 }
 
-.about__text p {
-  font-size: 0.97rem;
-  color: #3d2c28;
+.about-card--story .section__title {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.about-card--story p {
+  font-size: 1.02rem;
+  color: var(--text-muted);
   line-height: 1.8;
   margin-bottom: 16px;
 }
 
-.about__perks {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 28px 0 32px;
-  padding: 24px;
-  background: #F2E8DF;
-  border-radius: 3px;
+.about-card--story p:last-of-type {
+  margin-bottom: 0;
 }
 
-.about__perk {
+.about-card__decor {
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(201, 137, 107, 0.05);
+  font-family: serif;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Card 2: Team & Education */
+.about-card--team {
+  grid-column: span 4;
+}
+
+.about-card__img {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-card--team:hover .about-card__img img {
+  transform: scale(1.06);
+}
+
+.about-card--team .about-card__content {
+  padding: 32px 40px 40px;
+}
+
+.about-card__stat {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--accent-rose);
+  margin-bottom: 8px;
+}
+
+.about-card--team h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+}
+
+.about-card--team p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Card 3: Premium Brands */
+.about-card--brands {
+  grid-column: span 6;
+  padding: 48px;
+  justify-content: space-between;
+}
+
+.about-card--brands h3 {
+  font-size: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.about-card--brands p {
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.about-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.about-brand-tag {
+  background: var(--bg-beige);
+  color: var(--text-deep);
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 137, 107, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-brand-tag:hover {
+  background: var(--accent-rose);
+  color: #fff;
+  border-color: var(--accent-rose);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(201, 137, 107, 0.15);
+}
+
+.about-card__sub-note {
+  font-size: 0.88rem !important;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* Card 4: Perks & Booking */
+.about-card--perks {
+  grid-column: span 6;
+  padding: 48px;
+  justify-content: space-between;
+}
+
+.about-card--perks h3 {
+  font-size: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.about-card--perks p {
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.about-perks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.about-perks-list li {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 0.9rem;
-  color: #3d2c28;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
-.about__perk-icon {
-  color: #B8975A;
+.about-perk-bullet {
+  color: var(--accent-gold);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.about__badge {
-  left: 10px;
-  bottom: -15px;
-  padding: 12px 16px;
+.about-card--perks .btn {
+  align-self: flex-start;
 }
 
-@media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr !important;
-    gap: 40px;
+/* Responsive Bento Grid */
+@media (max-width: 992px) {
+  .about-card--story {
+    grid-column: span 12;
   }
-
-  .about__badge {
-    left: 10px;
-    bottom: -15px;
-    padding: 12px 16px;
+  
+  .about-card--team {
+    grid-column: span 12;
+    flex-direction: row;
+    align-items: stretch;
   }
-
-  .about__badge-num {
-    font-size: 1.6rem;
+  
+  .about-card__img {
+    width: 45%;
+    height: auto;
+    min-height: 280px;
   }
-
-  .about__imgs {
-    padding-bottom: 30px;
-    gap: 8px;
+  
+  .about-card--team .about-card__content {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
   }
-
-  .about__text .section__title,
-  .about__text .section__eyebrow {
-    text-align: center;
+  
+  .about-card--brands {
+    grid-column: span 6;
   }
+  
+  .about-card--perks {
+    grid-column: span 6;
+  }
+}
 
-  .about__text p {
-    text-align: center;
+@media (max-width: 768px) {
+  .about-bento {
+    gap: 16px;
+  }
+  
+  .about-card {
+    padding: 32px 24px !important;
+  }
+  
+  .about-card--team {
+    flex-direction: column;
+  }
+  
+  .about-card__img {
+    width: 100%;
+    height: 200px;
+    min-height: auto;
+  }
+  
+  .about-card--team .about-card__content {
+    width: 100%;
+    padding: 24px 0 8px !important;
+  }
+  
+  .about-card--brands,
+  .about-card--perks {
+    grid-column: span 12;
+  }
+  
+  .about-brands-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .about-card__decor {
+    font-size: 5rem;
+    right: 20px;
+    bottom: 10px;
   }
 }
 
