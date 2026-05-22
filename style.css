@@ -114,25 +114,32 @@ em {
   color: var(--accent-rose);
 }
 
-/* ─── Buttons ──────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 13px 32px;
-  border-radius: 2px;
+  border-radius: 4px;
   font-family: 'Jost', sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1.5px solid transparent;
-  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+  transition: background 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+              color 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.2s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.3s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(42, 30, 28, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(42, 30, 28, 0.12);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.97);
 }
 
 .btn--rose {
@@ -144,6 +151,7 @@ em {
 .btn--rose:hover {
   background: var(--accent-rose-dark);
   border-color: var(--accent-rose-dark);
+  box-shadow: 0 10px 24px rgba(201, 137, 107, 0.25);
 }
 
 .btn--gold {
@@ -155,6 +163,7 @@ em {
 .btn--gold:hover {
   background: var(--accent-gold-dark);
   border-color: var(--accent-gold-dark);
+  box-shadow: 0 10px 24px rgba(184, 151, 90, 0.25);
 }
 
 .btn--outline {
@@ -166,6 +175,7 @@ em {
 .btn--outline:hover {
   background: var(--accent-rose);
   color: #fff;
+  box-shadow: 0 10px 24px rgba(201, 137, 107, 0.2);
 }
 
 .btn--sm {
@@ -293,21 +303,22 @@ em {
   width: fit-content;
   max-width: 95%;
   z-index: 1000;
-  padding: 8px;
+  padding: 6px;
   /* Balanced container padding */
-  background: rgba(26, 18, 16, 0.08);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(26, 18, 16, 0.35);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
-  box-shadow: 0 4px 24px rgba(42, 30, 28, 0.06);
+  box-shadow: 0 10px 30px rgba(42, 30, 28, 0.15);
   transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .nav.scrolled {
-  top: 54px;
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.4);
+  top: 36px;
+  background: rgba(253, 248, 244, 0.75);
+  border-color: rgba(201, 137, 107, 0.15);
+  box-shadow: 0 12px 36px rgba(42, 30, 28, 0.1);
 }
 
 .nav__inner {
@@ -356,7 +367,7 @@ em {
 }
 
 .nav.scrolled .nav__links a:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(201, 137, 107, 0.08);
   color: var(--accent-rose) !important;
 }
 
